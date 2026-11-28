@@ -1,0 +1,203 @@
+[
+    {
+        "id": "tugas_tab",
+        "type": "tab",
+        "label": "Tugas P10 - Relay dan PWM",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "tugas_in_suhu",
+        "type": "mqtt in",
+        "z": "tugas_tab",
+        "name": "Suhu dari ESP32",
+        "topic": "iot/2410010248/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "tugas_broker",
+        "inputs": 0,
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "tugas_fn_suhu"
+            ]
+        ]
+    },
+    {
+        "id": "tugas_fn_suhu",
+        "type": "function",
+        "z": "tugas_tab",
+        "name": "Parse Float",
+        "func": "msg.payload = parseFloat(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "tugas_gauge"
+            ]
+        ]
+    },
+    {
+        "id": "tugas_gauge",
+        "type": "ui_gauge",
+        "z": "tugas_tab",
+        "name": "Gauge Suhu",
+        "group": "tugas_grp_monitoring",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "x": 580,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "tugas_switch",
+        "type": "ui_switch",
+        "z": "tugas_tab",
+        "name": "Switch Relay",
+        "label": "Relay",
+        "tooltip": "Klik untuk ON/OFF",
+        "group": "tugas_grp_kontrol",
+        "order": 1,
+        "width": "6",
+        "height": "2",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010248/aktuator/relay",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 200,
+        "wires": [
+            [
+                "tugas_out_relay"
+            ]
+        ]
+    },
+    {
+        "id": "tugas_out_relay",
+        "type": "mqtt out",
+        "z": "tugas_tab",
+        "name": "Perintah Relay",
+        "topic": "iot/2410010248/aktuator/relay",
+        "qos": "0",
+        "retain": "false",
+        "broker": "tugas_broker",
+        "x": 400,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "tugas_slider",
+        "type": "ui_slider",
+        "z": "tugas_tab",
+        "name": "Slider PWM",
+        "label": "PWM LED",
+        "tooltip": "Atur kecerahan 0-255",
+        "group": "tugas_grp_kontrol",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "iot/2410010248/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "className": "",
+        "x": 170,
+        "y": 300,
+        "wires": [
+            [
+                "tugas_out_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "tugas_out_pwm",
+        "type": "mqtt out",
+        "z": "tugas_tab",
+        "name": "Perintah PWM",
+        "topic": "iot/2410010248/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "broker": "tugas_broker",
+        "x": 400,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "tugas_broker",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Publik",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "NodeRED-2410010248",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "tugas_grp_monitoring",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "tugas_ui_tab",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "tugas_grp_kontrol",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "tugas_ui_tab",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "tugas_ui_tab",
+        "type": "ui_tab",
+        "name": "Tugas Relay dan PWM",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "0f236c93519ae18c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
